@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Frontend</title>
+</head>
+<body>
+    <h1>Student Management</h1>
+
+    <!-- Display students -->
+    <h2>Student List</h2>
+    <ul id="student-list"></ul>
+
+    <!-- Form to add a new student -->
+    <h2>Add Student</h2>
+    <form id="student-form">
+        <label>Name: <input type="text" id="name" required></label><br>
+        <label>Age: <input type="number" id="age" required></label><br>
+        <button type="submit">Add Student</button>
+    </form>
+
+    <script>
+        // Fetch students from backend
+        async function loadStudents() {
+            const response = await fetch("http://127.0.0.1:5000/students");
+            const students = await response.json();
+            const list = document.getElementById("student-list");
+            list.innerHTML = "";
+            students.forEach(s => {
+                const li = document.createElement("li");
+                li.textContent = `${s.name} (Age: ${s.age})`;
+                list.appendChild(li);
+            });
+        }
+
+        // Handle form submission
+        document.getElementById("student-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const name = document.getElementById("name").value;
+            const age = document.getElementById("age").value;
+
+            await fetch("http://127.0.0.1:5000/students", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, age })
+            });
+
+            loadStudents(); // Refresh list
+        });
+
+        // Load students on page load
+        loadStudents();
+    </script>
+</body>
+</html>
