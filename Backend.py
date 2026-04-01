@@ -25,7 +25,7 @@ def add_student():
     new_student["id"] = len(students) + 1
     students.append(new_student)
     return jsonify(new_student), 201
-
+print("hello world")
 # Get a student by ID
 @app.route("/students/<int:student_id>", methods=["GET"])
 def get_student(student_id):
