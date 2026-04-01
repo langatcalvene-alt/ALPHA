@@ -17,6 +17,7 @@ def home():
 @app.route("/students", methods=["GET"])
 def get_students():
     return jsonify(students)
+print= ("hello world")
 
 # Add a new student
 @app.route("/students", methods=["POST"])
